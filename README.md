@@ -1,6 +1,7 @@
 # prune-zsh-theme
 
 【EN】
+
 Installation
 Oh My Zsh: Save prune.zsh-theme to **~/.oh-my-zsh/custom/themes/prune.zsh-theme**, then set the following in ~/.zshrc:
 
