@@ -1,20 +1,23 @@
 # prune.zsh-theme
-# Nord / Arctic Ice Studio 风格的树形方框 Zsh 主题
+# 随终端配色方案自动适配的树形方框 Zsh 主题
 
 setopt PROMPT_SUBST
 
 # ============================================================================
-# Nord 配色定义 (支持 24-bit True Color 的终端)
-# 若终端不支持 True Color，可替换为 256 色编号，如 240、244、110、167
+# 使用终端 ANSI 16 色（自动跟随终端主题变化）
+# 8 (Bright Black) : 树形连接线、方括号、提示符箭头
+# cyan             : 主体文本（用户名、退出码、任务数、时间、路径）
+# red              : 非零退出码高亮
+# yellow           : root 用户高亮
 # ============================================================================
-local _c_line="%F{#434C5E}"      # 树形连接线颜色 (┌─╼ ╾─╼ └─╼)
-local _c_bracket="%F{#616E88}"   # 方括号与提示符箭头颜色 ([ ] ▶)
-local _c_text="%F{#88C0D0}"      # 主体文本颜色 (用户名、时间、路径、状态)
-local _c_err="%F{#BF616A}"       # 非零退出码高亮颜色 (Nord Red)
-local _c_root="%F{#EBCB8B}"      # root 用户高亮颜色 (Nord Yellow)
+local _c_line="%F{8}"
+local _c_bracket="%F{8}"
+local _c_text="%F{cyan}"
+local _c_err="%F{red}"
+local _c_root="%F{yellow}"
 local _c_rst="%f"
 
-# 用户名：root 用户显示黄色，普通用户显示冰蓝色
+# 用户名：root 用户显示黄色，普通用户显示 cyan
 local _user="%(!.${_c_root}.${_c_text})%n${_c_rst}"
 
 # 上一条命令退出码：0 为正常颜色，非 0 为红色
