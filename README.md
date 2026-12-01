@@ -1,5 +1,11 @@
 # prune-zsh-theme
 
+```txt
+┌─╼[prune]╾─╼[0][0]╾─╼[6:10:00]
+└─╼[/]
+▶
+```
+
 【EN】
 
 Installation
